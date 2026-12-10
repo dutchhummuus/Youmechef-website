@@ -13,7 +13,7 @@ export function euro(n) {
 
 
 export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.youmechef.mobile';
-export const APP_STORE_URL = null; // set when the iOS app is live, badges flip on automatically
+export const APP_STORE_URL = 'https://apps.apple.com/nl/app/youmechef/id6796647220';
 
 export function storeBadges(lang) {
   const playBadge = lang === 'nl' ? '/assets/badges/google-play-nl.png' : '/assets/badges/google-play-en.png';
