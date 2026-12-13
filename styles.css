@@ -1058,3 +1058,13 @@ img { max-width: 100%; height: auto; }
   font-size: 14px;
   margin-bottom: 6px;
 }
+
+/* Account-confirmed page: the inline script picks the state, without
+   JavaScript the direct-visit text shows */
+.confirm-state { display: none; }
+html[data-confirm="success"] .confirm-success,
+html[data-confirm="error"] .confirm-error,
+html[data-confirm="direct"] .confirm-direct,
+html:not([data-confirm]) .confirm-direct { display: block; }
+.confirmed .confirm-cta { margin-top: 28px; }
+.confirmed .store-badges { justify-content: flex-start; margin-top: 16px; }
