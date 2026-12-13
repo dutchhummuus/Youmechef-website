@@ -1067,4 +1067,3 @@ html[data-confirm="error"] .confirm-error,
 html[data-confirm="direct"] .confirm-direct,
 html:not([data-confirm]) .confirm-direct { display: block; }
 .confirmed .confirm-cta { margin-top: 28px; }
-.confirmed .store-badges { justify-content: flex-start; margin-top: 16px; }
