@@ -1064,4 +1064,12 @@ img { max-width: 100%; height: auto; }
 .confirm-error { display: none; }
 html[data-confirm="error"] .confirm-error { display: block; }
 html[data-confirm="error"] .confirm-success { display: none; }
+.confirm-card {
+  background: var(--gold-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  text-align: center;
+}
 .confirmed .confirm-cta { margin-top: 28px; }
+.confirmed .btn { text-decoration: none; }
