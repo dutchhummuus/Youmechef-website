@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<script>
+// Supabase sends people here after the confirmation link. The URL can hold
+// sign-in tokens in the hash. Read once, decide the state, then wipe the
+// hash and query from the address bar. Tokens are never stored or sent.
+// This must stay the first script on the page, and the page loads no
+// third-party scripts at all.
+(function () {
+  try {
+    var hash = location.hash.replace(/^#/, '');
+    var h = new URLSearchParams(hash);
+    var q = new URLSearchParams(location.search);
+    var err = h.get('error') || h.get('error_code') || q.get('error') || q.get('error_code');
+    var ok = h.get('access_token') || h.get('type') === 'signup' || q.get('type') === 'signup';
+    if (hash || location.search) history.replaceState(null, '', location.pathname);
+    document.documentElement.setAttribute('data-confirm', err ? 'error' : (ok ? 'success' : 'direct'));
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youmechef | Account</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Open de Youmechef app en log in.">
+<link rel="icon" href="../assets/favicon.png?v=2">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="nav nav-light">
+  <a class="brand" href="../">
+    <img src="../assets/logo.png?v=2" alt="" width="36" height="36">
+    <span>Youmechef</span>
+  </a>
+  <nav>
+    <a href="../">Terug naar home</a>
+  </nav>
+</header>
+
+<main class="legal confirmed">
+  <div class="confirm-state confirm-success">
+    <h1>Je account is bevestigd.</h1>
+    <p>Open de Youmechef app en log in.</p>
+    <p class="micro" lang="en">Your account is confirmed. Open the Youmechef app and log in.</p>
+  </div>
+
+  <div class="confirm-state confirm-error">
+    <h1>Deze link werkt niet meer.</h1>
+    <p>Probeer in te loggen in de app. Lukt dat niet? Vraag daar een nieuwe mail aan.</p>
+    <p class="micro" lang="en">This link no longer works. Try logging in in the app. If that fails, request a new email there.</p>
+  </div>
+
+  <div class="confirm-state confirm-direct">
+    <h1>Open de Youmechef app en log in.</h1>
+    <p class="micro" lang="en">Open the Youmechef app and log in.</p>
+  </div>
+
+  <p class="confirm-cta"><a class="btn" href="youmechef://">Open de app</a></p>
+</main>
+
+<footer class="footer">
+  <p>Youmechef</p>
+  <p class="micro"><a href="../privacy/">Privacy</a> &middot; <a href="../voorwaarden/">Voorwaarden</a> &middot; <a href="../support/">Support</a></p>
+  <p class="micro">&copy; <span id="year">2026</span> Youmechef. Alle rechten voorbehouden.</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
